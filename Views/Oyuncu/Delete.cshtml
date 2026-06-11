@@ -1,0 +1,15 @@
+@model TurnuvaYonetimi.Models.Oyuncu
+@{ ViewData["Title"] = "Oyuncu Sil"; }
+
+<div class="container py-4 animate-fade">
+    <h2 class="section-title text-danger"><i class="bi bi-exclamation-triangle me-2"></i>Oyuncu Sil</h2>
+    <div class="card card-sports p-4 text-center">
+        <h4>@Model.AdSoyad adli oyuncu silinecek. Emin misiniz?</h4>
+        <p class="text-muted">Takim: @Model.Takim?.Ad | Mevki: @Model.Mevki | Forma: @Model.FormaNo</p>
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id">
+            <button type="submit" class="btn btn-danger"><i class="bi bi-trash me-1"></i>Evet, Sil</button>
+            <a asp-action="Index" class="btn btn-secondary ms-2">Iptal</a>
+        </form>
+    </div>
+</div>

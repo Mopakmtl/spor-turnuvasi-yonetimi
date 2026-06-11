@@ -1,0 +1,44 @@
+@model TurnuvaYonetimi.Models.Takim
+@{ ViewData["Title"] = "Takim Duzenle"; }
+
+<div class="container py-4 animate-fade">
+    <h2 class="section-title"><i class="bi bi-pencil me-2 text-warning"></i>Takim Duzenle</h2>
+    <div class="card card-sports p-4">
+        <form asp-action="Edit">
+            <input type="hidden" asp-for="Id">
+            <div class="mb-3">
+                <label asp-for="Ad" class="form-label fw-bold"></label>
+                <input asp-for="Ad" class="form-control">
+                <span asp-validation-for="Ad" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="LogoUrl" class="form-label fw-bold">Logo URL</label>
+                <input asp-for="LogoUrl" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label asp-for="KurulusYili" class="form-label fw-bold">Kurulus Yili</label>
+                <input asp-for="KurulusYili" class="form-control" type="number">
+            </div>
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <label asp-for="Puan" class="form-label fw-bold"></label>
+                    <input asp-for="Puan" class="form-control" type="number">
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label asp-for="Galibiyet" class="form-label fw-bold"></label>
+                    <input asp-for="Galibiyet" class="form-control" type="number">
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label asp-for="Beraberlik" class="form-label fw-bold"></label>
+                    <input asp-for="Beraberlik" class="form-control" type="number">
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label asp-for="Maglubiyet" class="form-label fw-bold"></label>
+                    <input asp-for="Maglubiyet" class="form-control" type="number">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-sports"><i class="bi bi-check-lg me-1"></i>Guncelle</button>
+            <a asp-action="Index" class="btn btn-secondary ms-2">Iptal</a>
+        </form>
+    </div>
+</div>

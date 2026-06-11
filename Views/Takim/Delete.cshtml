@@ -1,0 +1,16 @@
+@model TurnuvaYonetimi.Models.Takim
+@{ ViewData["Title"] = "Takim Sil"; }
+
+<div class="container py-4 animate-fade">
+    <h2 class="section-title text-danger"><i class="bi bi-exclamation-triangle me-2"></i>Takim Sil</h2>
+    <div class="card card-sports p-4 text-center">
+        <img src="@(Model.LogoUrl ?? "https://via.placeholder.com/80")" class="team-logo-lg mx-auto mb-3" alt="">
+        <h4>@Model.Ad silinecek. Emin misiniz?</h4>
+        <p class="text-muted">Bu islem geri alinamaz. Takima ait oyuncular da silinecektir.</p>
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id">
+            <button type="submit" class="btn btn-danger"><i class="bi bi-trash me-1"></i>Evet, Sil</button>
+            <a asp-action="Index" class="btn btn-secondary ms-2">Iptal</a>
+        </form>
+    </div>
+</div>

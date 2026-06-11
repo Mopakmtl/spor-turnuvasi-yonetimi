@@ -1,0 +1,39 @@
+@model TurnuvaYonetimi.Models.Mac
+@{ ViewData["Title"] = "Sonuc Gir"; }
+
+<div class="container py-4 animate-fade">
+    <h2 class="section-title"><i class="bi bi-pencil-square me-2 text-success"></i>Mac Sonucu Gir</h2>
+    <div class="card card-sports p-4 text-center">
+        <div class="d-flex align-items-center justify-content-center gap-4 mb-4">
+            <div>
+                <img src="@(Model.EvSahibiTakim?.LogoUrl ?? "https://via.placeholder.com/60")" class="team-logo-lg" alt="">
+                <h5 class="mt-2">@Model.EvSahibiTakim?.Ad</h5>
+            </div>
+            <span class="fs-3 text-muted">VS</span>
+            <div>
+                <img src="@(Model.DeplasmanTakim?.LogoUrl ?? "https://via.placeholder.com/60")" class="team-logo-lg" alt="">
+                <h5 class="mt-2">@Model.DeplasmanTakim?.Ad</h5>
+            </div>
+        </div>
+        <form asp-action="SonucGir" method="post">
+            <input type="hidden" name="id" value="@Model.Id">
+            <div class="row justify-content-center">
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">Ev Sahibi Skor</label>
+                    <input type="number" name="evSahibiSkor" class="form-control text-center form-control-lg" min="0" required>
+                </div>
+                <div class="col-md-1 d-flex align-items-center justify-content-center">
+                    <span class="fs-3">-</span>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">Deplasman Skor</label>
+                    <input type="number" name="deplasmanSkor" class="form-control text-center form-control-lg" min="0" required>
+                </div>
+            </div>
+            <div class="mt-4">
+                <button type="submit" class="btn btn-sports btn-lg"><i class="bi bi-check-lg me-1"></i>Sonucu Kaydet</button>
+                <a asp-action="Index" class="btn btn-secondary ms-2">Iptal</a>
+            </div>
+        </form>
+    </div>
+</div>

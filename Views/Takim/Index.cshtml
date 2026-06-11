@@ -1,0 +1,34 @@
+@model IEnumerable<TurnuvaYonetimi.Models.Takim>
+@{ ViewData["Title"] = "Takimlar"; }
+
+<div class="container py-4 animate-fade">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="section-title mb-0"><i class="bi bi-people-fill me-2 text-danger"></i>Takimlar</h2>
+        <a asp-action="Create" class="btn btn-sports"><i class="bi bi-plus-circle me-1"></i>Yeni Takim</a>
+    </div>
+    <div class="row">
+        @foreach (var takim in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card card-sports animate-slide">
+                    <div class="card-body text-center p-4">
+                        <img src="@(takim.LogoUrl ?? "https://via.placeholder.com/80")" class="team-logo-lg mb-3" alt="">
+                        <h4 class="fw-bold">@takim.Ad</h4>
+                        <p class="text-muted"><i class="bi bi-calendar me-1"></i>Kurulus: @takim.KurulusYili</p>
+                        <div class="d-flex justify-content-center gap-3 mb-3">
+                            <div><small class="d-block text-muted">Puan</small><strong class="fs-5 text-danger">@takim.Puan</strong></div>
+                            <div><small class="d-block text-muted">G</small><strong>@takim.Galibiyet</strong></div>
+                            <div><small class="d-block text-muted">B</small><strong>@takim.Beraberlik</strong></div>
+                            <div><small class="d-block text-muted">M</small><strong>@takim.Maglubiyet</strong></div>
+                        </div>
+                        <div class="btn-group w-100">
+                            <a asp-action="Details" asp-route-id="@takim.Id" class="btn btn-sports-outline btn-sm"><i class="bi bi-eye"></i></a>
+                            <a asp-action="Edit" asp-route-id="@takim.Id" class="btn btn-outline-warning btn-sm"><i class="bi bi-pencil"></i></a>
+                            <a asp-action="Delete" asp-route-id="@takim.Id" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

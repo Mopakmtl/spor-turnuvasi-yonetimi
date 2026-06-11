@@ -1,0 +1,96 @@
+@model IEnumerable<TurnuvaYonetimi.Models.Takim>
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    var haftaninMaclari = ViewBag.HaftaninMaclari as IEnumerable<TurnuvaYonetimi.Models.Mac>;
+}
+
+<div class="hero-sports animate-fade">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold"><i class="bi bi-trophy-fill me-2"></i>Turnuva Yonetim Sistemi</h1>
+        <p class="lead mb-0">Puan durumu, fikst&uuml;r ve oyuncu takibinin en kolay hali</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-8">
+            <h2 class="section-title"><i class="bi bi-bar-chart-fill me-2 text-danger"></i>Puan Durumu</h2>
+            <div class="card card-sports animate-slide">
+                <div class="table-responsive">
+                    <table class="table table-sports table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Takim</th>
+                                <th>O</th>
+                                <th>G</th>
+                                <th>B</th>
+                                <th>M</th>
+                                <th>P</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{ int sira = 1; }
+                            @foreach (var takim in Model)
+                            {
+                                var oynanan = takim.Galibiyet + takim.Beraberlik + takim.Maglubiyet;
+                                var badge = sira == 1 ? "badge-gold" : sira == 2 ? "badge-silver" : sira == 3 ? "badge-bronze" : "bg-secondary";
+                                <tr>
+                                    <td><span class="badge @badge rounded-pill">@sira</span></td>
+                                    <td>
+                                        <img src="@(takim.LogoUrl ?? "https://via.placeholder.com/40")" class="team-logo me-2" alt="">
+                                        @takim.Ad
+                                    </td>
+                                    <td><strong>@oynanan</strong></td>
+                                    <td>@takim.Galibiyet</td>
+                                    <td>@takim.Beraberlik</td>
+                                    <td>@takim.Maglubiyet</td>
+                                    <td><strong class="text-danger fs-5">@takim.Puan</strong></td>
+                                </tr>
+                                sira++;
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <h2 class="section-title"><i class="bi bi-calendar-week-fill me-2 text-danger"></i>Haftanin Maclari</h2>
+            @if (haftaninMaclari != null && haftaninMaclari.Any())
+            {
+                foreach (var mac in haftaninMaclari)
+                {
+                    <div class="match-card animate-slide">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="text-center" style="flex:1">
+                                <img src="@(mac.EvSahibiTakim?.LogoUrl ?? "https://via.placeholder.com/30")" class="team-logo mb-1" alt="">
+                                <small class="d-block">@mac.EvSahibiTakim?.Ad</small>
+                            </div>
+                            <div class="text-center mx-3">
+                                @if (mac.OynandiMi)
+                                {
+                                    <span class="fw-bold fs-5">@mac.EvSahibiSkor - @mac.DeplasmanSkor</span>
+                                }
+                                else
+                                {
+                                    <div class="vs-badge mx-auto">VS</div>
+                                }
+                                <small class="d-block text-muted">Hafta @mac.Hafta</small>
+                            </div>
+                            <div class="text-center" style="flex:1">
+                                <img src="@(mac.DeplasmanTakim?.LogoUrl ?? "https://via.placeholder.com/30")" class="team-logo mb-1" alt="">
+                                <small class="d-block">@mac.DeplasmanTakim?.Ad</small>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="alert alert-light text-center">Bu hafta ma&ccedil; bulunmamaktad&yacute;r.</div>
+            }
+            <a asp-controller="Mac" asp-action="Index" class="btn btn-sports w-100 mt-3"><i class="bi bi-list-ol me-2"></i>T&uuml;m Fikst&uuml;r</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,26 @@
+@model TurnuvaYonetimi.Models.Takim
+@{ ViewData["Title"] = "Takim Ekle"; }
+
+<div class="container py-4 animate-fade">
+    <h2 class="section-title"><i class="bi bi-plus-circle me-2 text-danger"></i>Yeni Takim</h2>
+    <div class="card card-sports p-4">
+        <form asp-action="Create">
+            <div class="mb-3">
+                <label asp-for="Ad" class="form-label fw-bold"></label>
+                <input asp-for="Ad" class="form-control" placeholder="Takim adi">
+                <span asp-validation-for="Ad" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="LogoUrl" class="form-label fw-bold">Logo URL</label>
+                <input asp-for="LogoUrl" class="form-control" placeholder="https://ornek.com/logo.png">
+            </div>
+            <div class="mb-3">
+                <label asp-for="KurulusYili" class="form-label fw-bold">Kurulus Yili</label>
+                <input asp-for="KurulusYili" class="form-control" type="number">
+                <span asp-validation-for="KurulusYili" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-sports"><i class="bi bi-check-lg me-1"></i>Kaydet</button>
+            <a asp-action="Index" class="btn btn-secondary ms-2">Iptal</a>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,35 @@
+@model IEnumerable<TurnuvaYonetimi.Models.Oyuncu>
+@{ ViewData["Title"] = "Oyuncular"; }
+
+<div class="container py-4 animate-fade">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="section-title mb-0"><i class="bi bi-person-fill me-2 text-danger"></i>Oyuncular</h2>
+        <a asp-action="Create" class="btn btn-sports"><i class="bi bi-plus-circle me-1"></i>Yeni Oyuncu</a>
+    </div>
+    <div class="card card-sports">
+        <div class="table-responsive">
+            <table class="table table-sports table-hover mb-0">
+                <thead>
+                    <tr><th>ID</th><th>Ad Soyad</th><th>Yas</th><th>Mevki</th><th>Forma No</th><th>Takim</th><th>Islem</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var o in Model)
+                    {
+                        <tr>
+                            <td>@o.Id</td>
+                            <td><strong>@o.AdSoyad</strong></td>
+                            <td>@o.Yas</td>
+                            <td><span class="badge bg-info">@o.Mevki</span></td>
+                            <td><span class="badge bg-dark">@o.FormaNo</span></td>
+                            <td>@o.Takim?.Ad</td>
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@o.Id" class="btn btn-outline-warning btn-sm"><i class="bi bi-pencil"></i></a>
+                                <a asp-action="Delete" asp-route-id="@o.Id" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

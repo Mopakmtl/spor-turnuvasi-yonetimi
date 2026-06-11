@@ -1,0 +1,49 @@
+@model IEnumerable<TurnuvaYonetimi.Models.Mac>
+@{ ViewData["Title"] = "Maclar"; }
+
+<div class="container py-4 animate-fade">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="section-title mb-0"><i class="bi bi-calendar-event-fill me-2 text-danger"></i>Fikstur &amp; Maclar</h2>
+        <a asp-action="MacEkle" class="btn btn-sports"><i class="bi bi-plus-circle me-1"></i>Yeni Mac</a>
+    </div>
+
+    @foreach (var haftaGrubu in Model.GroupBy(m => m.Hafta).OrderBy(g => g.Key))
+    {
+        <div class="card card-sports mb-4 animate-slide">
+            <div class="card-header">
+                <i class="bi bi-trophy me-2"></i>Hafta @haftaGrubu.Key
+            </div>
+            <div class="card-body">
+                @foreach (var mac in haftaGrubu.OrderBy(m => m.MacTarihi))
+                {
+                    <div class="match-card">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="text-center" style="flex:2">
+                                <img src="@(mac.EvSahibiTakim?.LogoUrl ?? "https://via.placeholder.com/30")" class="team-logo mb-1" alt="">
+                                <strong class="d-block">@mac.EvSahibiTakim?.Ad</strong>
+                            </div>
+                            <div class="text-center" style="flex:1">
+                                @if (mac.OynandiMi)
+                                {
+                                    <span class="fw-bold fs-4 text-danger">@mac.EvSahibiSkor - @mac.DeplasmanSkor</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">vs</span>
+                                    <div class="mt-1">
+                                        <a asp-action="SonucGir" asp-route-id="@mac.Id" class="btn btn-sports btn-sm"><i class="bi bi-plus-circle"></i> Sonuc</a>
+                                    </div>
+                                }
+                                <small class="d-block text-muted">@mac.MacTarihi.ToShortDateString()</small>
+                            </div>
+                            <div class="text-center" style="flex:2">
+                                <img src="@(mac.DeplasmanTakim?.LogoUrl ?? "https://via.placeholder.com/30")" class="team-logo mb-1" alt="">
+                                <strong class="d-block">@mac.DeplasmanTakim?.Ad</strong>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>

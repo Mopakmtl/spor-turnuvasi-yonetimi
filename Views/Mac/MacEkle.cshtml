@@ -1,0 +1,40 @@
+@model TurnuvaYonetimi.Models.Mac
+@{ ViewData["Title"] = "Mac Ekle"; }
+
+<div class="container py-4 animate-fade">
+    <h2 class="section-title"><i class="bi bi-plus-circle me-2 text-danger"></i>Yeni Mac</h2>
+    <div class="card card-sports p-4">
+        <form asp-action="MacEkle">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold">Ev Sahibi</label>
+                    <select asp-for="EvSahibiTakimId" class="form-select" asp-items='new SelectList(ViewBag.Takimlar, "Id", "Ad")'>
+                        <option value="">-- Secin --</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold">Deplasman</label>
+                    <select asp-for="DeplasmanTakimId" class="form-select" asp-items='new SelectList(ViewBag.Takimlar, "Id", "Ad")'>
+                        <option value="">-- Secin --</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="MacTarihi" class="form-label fw-bold">Mac Tarihi</label>
+                    <input asp-for="MacTarihi" class="form-control" type="date">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Hafta" class="form-label fw-bold">Hafta</label>
+                    <input asp-for="Hafta" class="form-control" type="number">
+                </div>
+            </div>
+            <div class="form-check mb-3">
+                <input asp-for="OynandiMi" class="form-check-input">
+                <label asp-for="OynandiMi" class="form-check-label">Oynandi olarak isaretle</label>
+            </div>
+            <button type="submit" class="btn btn-sports"><i class="bi bi-check-lg me-1"></i>Kaydet</button>
+            <a asp-action="Index" class="btn btn-secondary ms-2">Iptal</a>
+        </form>
+    </div>
+</div>

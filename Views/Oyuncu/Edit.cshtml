@@ -1,0 +1,35 @@
+@model TurnuvaYonetimi.Models.Oyuncu
+@{ ViewData["Title"] = "Oyuncu Duzenle"; }
+
+<div class="container py-4 animate-fade">
+    <h2 class="section-title"><i class="bi bi-pencil me-2 text-warning"></i>Oyuncu Duzenle</h2>
+    <div class="card card-sports p-4">
+        <form asp-action="Edit">
+            <input type="hidden" asp-for="Id">
+            <div class="mb-3">
+                <label asp-for="AdSoyad" class="form-label fw-bold"></label>
+                <input asp-for="AdSoyad" class="form-control">
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Yas" class="form-label fw-bold"></label>
+                    <input asp-for="Yas" class="form-control" type="number">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Mevki" class="form-label fw-bold"></label>
+                    <input asp-for="Mevki" class="form-control">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="FormaNo" class="form-label fw-bold"></label>
+                    <input asp-for="FormaNo" class="form-control" type="number">
+                </div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="TakimId" class="form-label fw-bold">Takim</label>
+                <select asp-for="TakimId" class="form-select" asp-items='new SelectList(ViewBag.Takimlar, "Id", "Ad")'></select>
+            </div>
+            <button type="submit" class="btn btn-sports"><i class="bi bi-check-lg me-1"></i>Guncelle</button>
+            <a asp-action="Index" class="btn btn-secondary ms-2">Iptal</a>
+        </form>
+    </div>
+</div>
